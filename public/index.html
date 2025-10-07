@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valet Parking System</title>
+</head>
+<body>
+  <h1>Valet Parking System</h1>
+  <div id="parking-spots"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    socket.on('parkingSpotUpdated', (parkingSpot) => {
+      const parkingSpotsDiv = document.getElementById('parking-spots');
+      let spotDiv = document.getElementById(parkingSpot._id);
+
+      if (!spotDiv) {
+        spotDiv = document.createElement('div');
+        spotDiv.id = parkingSpot._id;
+        parkingSpotsDiv.appendChild(spotDiv);
+      }
+
+      spotDiv.innerHTML = `
+        <p>Spot: ${parkingSpot.spotNumber} - ${parkingSpot.isOccupied ? 'Occupied' : 'Available'}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
